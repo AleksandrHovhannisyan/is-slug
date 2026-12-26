@@ -4,7 +4,10 @@
   "version": "2.1.0",
   "author": "Aleksandr Hovhannisyan",
   "license": "MIT",
-  "repository": "https://github.com/AleksandrHovhannisyan/is-slug",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AleksandrHovhannisyan/is-slug.git"
+  },
   "description": "Check if a string is in slug form.",
   "keywords": [
     "slug",
