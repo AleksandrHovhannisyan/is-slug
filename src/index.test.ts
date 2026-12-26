@@ -1,49 +1,54 @@
-import isSlug from '.';
+import { describe, it } from 'node:test';
+import { strictEqual } from 'node:assert/strict';
+import isSlug from './index.ts';
 
 describe('isSlug', () => {
   it('returns false for invalid input', () => {
-    expect(isSlug(null)).toStrictEqual(false);
-    expect(isSlug(undefined)).toStrictEqual(false);
-    expect(isSlug(123)).toStrictEqual(false);
-    expect(isSlug('')).toStrictEqual(false);
-  })
+    // @ts-expect-error intentional invalid input
+    strictEqual(isSlug(null), false);
+    // @ts-expect-error intentional invalid input
+    strictEqual(isSlug(undefined), false);
+    // @ts-expect-error intentional invalid input
+    strictEqual(isSlug(123), false);
+    strictEqual(isSlug(''), false);
+  });
   it('returns true for valid slugs', () => {
-    expect(isSlug('a-slugged-string')).toStrictEqual(true);
-    expect(isSlug('another-slugged-string')).toStrictEqual(true);
+    strictEqual(isSlug('a-slugged-string'), true);
+    strictEqual(isSlug('another-slugged-string'), true);
   });
   it('returns true for a string with no separators', () => {
-    expect(isSlug('abc')).toStrictEqual(true);
+    strictEqual(isSlug('abc'), true);
   });
   it('returns false if the string contains whitespace', () => {
-    expect(isSlug('a-slugged -string')).toStrictEqual(false);
-    expect(isSlug('a-slugged- string')).toStrictEqual(false);
-    expect(isSlug(' a-slugged-string')).toStrictEqual(false);
-    expect(isSlug('a-slugged-string ')).toStrictEqual(false);
+    strictEqual(isSlug('a-slugged -string'), false);
+    strictEqual(isSlug('a-slugged- string'), false);
+    strictEqual(isSlug(' a-slugged-string'), false);
+    strictEqual(isSlug('a-slugged-string '), false);
   });
   it('returns false for string starting with a separator', () => {
-    expect(isSlug('-not-a-slugged-word')).toStrictEqual(false);
+    strictEqual(isSlug('-not-a-slugged-word'), false);
   });
   it('returns false for string ending with a separator', () => {
-    expect(isSlug('not-a-slugged-word-')).toStrictEqual(false);
+    strictEqual(isSlug('not-a-slugged-word-'), false);
   });
   it('returns false for string containing consecutive separators', () => {
-    expect(isSlug('not-a--slug')).toStrictEqual(false);
+    strictEqual(isSlug('not-a--slug'), false);
   });
   it('returns false for string containing punctuation', () => {
-    expect(isSlug(`this-isn't-a-slug`)).toStrictEqual(false);
+    strictEqual(isSlug(`this-isn't-a-slug`), false);
   });
   it('supports custom separators', () => {
-    expect(isSlug('a_slugged_string', { separator: '_' })).toStrictEqual(true);
-    expect(isSlug('a-slugged-string', { separator: '_' })).toStrictEqual(false);
+    strictEqual(isSlug('a_slugged_string', { separator: '_' }), true);
+    strictEqual(isSlug('a-slugged-string', { separator: '_' }), false);
   });
   it('supports custom character sets as regex', () => {
-    expect(isSlug('0-1-2', { charset: /[a-z]/ })).toStrictEqual(false);
-    expect(isSlug('A-B-C', { charset: /[a-z]/ })).toStrictEqual(false);
-    expect(isSlug('a-b-c', { charset: /[a-z]/ })).toStrictEqual(true);
-    expect(isSlug('e-ee-eee', { charset: /[e]/ })).toStrictEqual(true);
-    expect(isSlug('a-aa-eee', { charset: /[e]/ })).toStrictEqual(false);
-    expect(isSlug('asdasd-asd-asdasdasd', { charset: /asd/ })).toStrictEqual(true);
-    expect(isSlug('asd-as-asd', { charset: /asd/ })).toStrictEqual(false);
-    expect(isSlug('e-ee-eee', { charset: new RegExp('[e]') })).toStrictEqual(true);
+    strictEqual(isSlug('0-1-2', { charset: /[a-z]/ }), false);
+    strictEqual(isSlug('A-B-C', { charset: /[a-z]/ }), false);
+    strictEqual(isSlug('a-b-c', { charset: /[a-z]/ }), true);
+    strictEqual(isSlug('e-ee-eee', { charset: /[e]/ }), true);
+    strictEqual(isSlug('a-aa-eee', { charset: /[e]/ }), false);
+    strictEqual(isSlug('asdasd-asd-asdasdasd', { charset: /asd/ }), true);
+    strictEqual(isSlug('asd-as-asd', { charset: /asd/ }), false);
+    strictEqual(isSlug('e-ee-eee', { charset: new RegExp('[e]') }), true);
   });
 });

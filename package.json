@@ -1,6 +1,9 @@
 {
   "name": "is-slug",
+  "type": "module",
   "version": "2.0.0",
+  "author": "Aleksandr Hovhannisyan",
+  "license": "MIT",
   "repository": "https://github.com/AleksandrHovhannisyan/is-slug",
   "description": "Check if a string is in slug form.",
   "keywords": [
@@ -8,33 +11,31 @@
     "is slug",
     "slug regex"
   ],
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    }
+  },
   "main": "./lib/index.js",
-  "type": "module",
+  "types": "./lib/index.d.ts",
   "files": [
     "lib/**/*"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build",
-    "test": "jest",
-    "test:watch": "jest --watch --silent=false"
+    "test": "npm run build && tsc && node --test src/index.test.ts",
+    "test:watch": "npm run build && tsc && node --test --watch src/index.test.ts"
   },
-  "author": "Aleksandr Hovhannisyan",
-  "license": "MIT",
   "devDependencies": {
-    "@babel/core": "^7.15.0",
-    "@babel/preset-env": "^7.15.0",
-    "@babel/preset-typescript": "^7.15.0",
-    "@types/jest": "^27.0.1",
+    "@types/node": "22.20.8",
     "@typescript-eslint/eslint-plugin": "^4.29.1",
     "@typescript-eslint/parser": "^4.29.1",
-    "babel-jest": "^27.0.6",
     "eslint": "^7.32.0",
     "eslint-config-prettier": "^8.3.0",
     "eslint-plugin-prettier": "^3.4.0",
-    "jest": "^27.0.6",
     "prettier": "^2.3.2",
-    "ts-jest": "^27.0.4",
-    "typescript": "^4.3.5"
+    "typescript": "^5.9.3"
   }
 }

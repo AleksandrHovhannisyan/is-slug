@@ -3,11 +3,11 @@
     "target": "ES2015",
     "module": "ES2020",
     "outDir": "./lib",
+    "types": [],
     "strict": true,
     "declaration": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
   },
   "exclude": ["node_modules", "**/*.test.ts", "./lib"]
 }
