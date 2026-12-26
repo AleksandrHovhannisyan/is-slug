@@ -1,6 +1,12 @@
 import isSlug from '.';
 
 describe('isSlug', () => {
+  it('returns false for invalid input', () => {
+    expect(isSlug(null)).toStrictEqual(false);
+    expect(isSlug(undefined)).toStrictEqual(false);
+    expect(isSlug(123)).toStrictEqual(false);
+    expect(isSlug('')).toStrictEqual(false);
+  })
   it('returns true for valid slugs', () => {
     expect(isSlug('a-slugged-string')).toStrictEqual(true);
     expect(isSlug('another-slugged-string')).toStrictEqual(true);
